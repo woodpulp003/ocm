@@ -62,4 +62,4 @@ class Imagenet64(DatasetFactory):
 
     @property
     def fid_stat(self):
-        return 'workspace/fid_stats/fid_stats_imagenet64_train.npz'
+        return self.workspace_path('fid_stats', 'fid_stats_imagenet64_train.npz')

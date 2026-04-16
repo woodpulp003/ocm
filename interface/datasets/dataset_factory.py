@@ -1,3 +1,5 @@
+import os
+
 from .utils import is_labelled, UnlabeledDataset
 from torch.utils.data import ConcatDataset
 import numpy as np
@@ -76,6 +78,13 @@ class DatasetFactory(object):
     @property
     def fid_stat(self):
         return None
+
+    def workspace_path(self, *parts):
+        workspace_root = os.environ.get("POOL_WS_ROOT")
+        if workspace_root is None:
+            pool_default = "/orcd/pool/006/sahil003/workspace"
+            workspace_root = pool_default if os.path.exists(pool_default) else "workspace"
+        return os.path.join(workspace_root, *parts)
 
     @property
     def cov(self):  # covariance of the training data

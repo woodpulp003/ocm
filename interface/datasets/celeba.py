@@ -379,4 +379,4 @@ class CelebA(DatasetFactory):
 
     @property
     def fid_stat(self):
-        return 'workspace/fid_stats/fid_stats_celeba64_train_50000_ddim.npz'
+        return self.workspace_path('fid_stats', 'fid_stats_celeba64_train_50000_ddim.npz')

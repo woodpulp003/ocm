@@ -36,4 +36,4 @@ class LSUNBedroom(DatasetFactory):
 
     @property
     def fid_stat(self):
-        return 'workspace/fid_stats/fid_stats_lsun_bedroom_train_50000_ddim.npz'
+        return self.workspace_path('fid_stats', 'fid_stats_lsun_bedroom_train_50000_ddim.npz')
